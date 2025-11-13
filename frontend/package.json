@@ -14,8 +14,14 @@
         "test:ci": "vitest run",
         "test:coverage": "vitest run --coverage",
         "fix-pnpm": "chmod +x /usr/local/bin/pnpm || true",
-        "setup": "npm run fix-pnpm && pnpm install",
-        "build-safe": "npm run fix-pnpm && tsc -b && vite build"
+        "setup": "npm install",
+        "setup-npm": "npm install",
+        "build-safe": "tsc -b && vite build",
+        "build-npm": "npm run setup-npm && npm run build",
+        "dev-npm": "npm run setup-npm && npm run dev",
+        "lint-npm": "npm run setup-npm && npm run eslint",
+        "install-deps": "npm install",
+        "start": "npm run dev"
     },
     "dependencies": {
         "@hookform/resolvers": "^5.1.1",
